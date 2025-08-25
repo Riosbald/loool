@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -16,6 +17,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { Send, Paperclip, Mic, Bot, User } from "lucide-react";
 import { Skeleton } from "./ui/skeleton";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "./ui/select";
 
 export interface Message {
   role: "user" | "assistant";
@@ -50,23 +52,21 @@ export function ChatPanel({ messages, onSendMessage, agentName, isSending }: Cha
   };
 
   return (
-    <Card className="flex flex-col h-full w-full bg-card shadow-lg rounded-xl">
-      <CardHeader className="flex flex-row items-center gap-4">
-        <Avatar>
-          <AvatarFallback><Bot /></AvatarFallback>
-        </Avatar>
-        <div>
-          <CardTitle className="text-lg">{agentName}</CardTitle>
-          <CardDescription className="flex items-center gap-2">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-            </span>
-            Online
-          </CardDescription>
-        </div>
+    <Card className="flex flex-col h-full w-full bg-background shadow-none rounded-none border-0">
+      <CardHeader className="flex flex-row items-center justify-between p-5 border-b border-border">
+        <div className="text-sm text-muted-foreground">Voice-Agent with Gemini Pro</div>
+        <Select defaultValue="en">
+            <SelectTrigger className="w-[120px] h-8 text-xs">
+                <SelectValue placeholder="Language" />
+            </SelectTrigger>
+            <SelectContent>
+                <SelectItem value="en">English</SelectItem>
+                <SelectItem value="es">Spanish</SelectItem>
+                <SelectItem value="fr">French</SelectItem>
+            </SelectContent>
+        </Select>
       </CardHeader>
-      <CardContent className="flex-1 overflow-hidden">
+      <CardContent className="flex-1 overflow-hidden p-5">
         <ScrollArea className="h-full pr-4" ref={scrollAreaRef}>
           <div className="space-y-6">
             {messages.map((message, index) => (
@@ -115,7 +115,7 @@ export function ChatPanel({ messages, onSendMessage, agentName, isSending }: Cha
           </div>
         </ScrollArea>
       </CardContent>
-      <CardFooter>
+      <CardFooter className="p-5 border-t border-border">
         <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
           <Button variant="ghost" size="icon" type="button" className="shrink-0">
             <Paperclip />

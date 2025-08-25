@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -6,9 +7,18 @@ import { useToast } from "@/hooks/use-toast";
 import { Header } from "@/components/header";
 import { SettingsPanel } from "@/components/settings-panel";
 import { ChatPanel, type Message } from "@/components/chat-panel";
+import { Button } from "@/components/ui/button";
+import { MessageSquare, Video } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useIsMobile } from "@/hooks/use-mobile";
+
+type MobileView = "controls" | "chat";
 
 export default function Home() {
   const { toast } = useToast();
+  const isMobile = useIsMobile();
+  const [mobileView, setMobileView] = React.useState<MobileView>("controls");
+
   const [messages, setMessages] = React.useState<Message[]>([
     {
       role: "assistant",
@@ -98,7 +108,6 @@ export default function Home() {
         title: "AI Error",
         description: "Failed to get a response from the AI. Please try again.",
       });
-       // Optionally add an error message to chat
        setMessages((prev) => [...prev, { role: "assistant", content: "Sorry, I encountered an error. Please try again." }]);
     } finally {
       setIsSending(false);
@@ -109,27 +118,38 @@ export default function Home() {
   return (
     <div className="flex flex-col h-screen bg-background text-foreground font-body">
       <Header agentName={agentName} setAgentName={setAgentName} />
-      <main className="flex flex-1 overflow-hidden">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 p-4 w-full">
-          <div className="lg:col-span-1 xl:col-span-1">
-            <SettingsPanel
-              videoSource={videoSource}
-              setVideoSource={setVideoSource}
-              videoRef={videoRef}
-              audioSource={audioSource}
-              setAudioSource={setAudioSource}
-              audioStream={audioStream}
-            />
-          </div>
-          <div className="md:col-span-1 lg:col-span-2 xl:col-span-3">
-            <ChatPanel
-              messages={messages}
-              onSendMessage={handleSendMessage}
-              agentName={agentName}
-              isSending={isSending}
-            />
-          </div>
+      <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
+        <div className={cn("md:w-[420px] md:flex-shrink-0 md:border-r md:border-border", { "hidden md:flex": isMobile && mobileView === "chat", "flex": !isMobile || mobileView === "controls" })}>
+          <SettingsPanel
+            videoSource={videoSource}
+            setVideoSource={setVideoSource}
+            videoRef={videoRef}
+            audioSource={audioSource}
+            setAudioSource={setAudioSource}
+            audioStream={audioStream}
+          />
         </div>
+        <div className={cn("flex-1", { "hidden md:flex": isMobile && mobileView === "controls", "flex": !isMobile || mobileView === "chat" })}>
+           <ChatPanel
+            messages={messages}
+            onSendMessage={handleSendMessage}
+            agentName={agentName}
+            isSending={isSending}
+          />
+        </div>
+
+        {isMobile && (
+          <div className="fixed bottom-0 left-0 right-0 bg-card border-t border-border flex justify-around p-2 md:hidden">
+            <Button variant={mobileView === 'controls' ? 'secondary' : 'ghost'} onClick={() => setMobileView('controls')} className="flex-1 flex-col h-auto">
+              <Video className="w-5 h-5 mb-1" />
+              Controls
+            </Button>
+            <Button variant={mobileView === 'chat' ? 'secondary' : 'ghost'} onClick={() => setMobileView('chat')} className="flex-1 flex-col h-auto">
+              <MessageSquare className="w-5 h-5 mb-1" />
+              Chat
+            </Button>
+          </div>
+        )}
       </main>
     </div>
   );

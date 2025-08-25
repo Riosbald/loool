@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -7,12 +8,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { AgentSettingsDialog } from "./agent-settings-dialog";
 import { LogoIcon } from "./icons";
-import { Settings, ChevronDown, User } from "lucide-react";
+import { Settings, Menu, Star } from "lucide-react";
 
 interface HeaderProps {
   agentName: string;
@@ -24,45 +26,56 @@ export function Header({ agentName, setAgentName }: HeaderProps) {
 
   return (
     <>
-      <header className="flex h-16 items-center justify-between border-b border-border bg-card px-4 md:px-6">
+      <header className="flex h-16 items-center justify-between border-b border-border bg-card px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-4">
           <LogoIcon className="h-8 w-8 text-primary" />
-          <h1 className="text-xl font-bold tracking-tight">LOG_ON AI</h1>
-          <nav className="hidden md:flex items-center gap-2">
-             <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button variant="ghost" className="flex items-center gap-1">
-                  Features <ChevronDown className="h-4 w-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start">
-                <DropdownMenuItem>Marketplace</DropdownMenuItem>
-                <DropdownMenuItem>Vendors</DropdownMenuItem>
-                <DropdownMenuItem>Connect With Us</DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </nav>
+          <div className="hidden md:flex flex-col">
+            <h1 className="text-md font-semibold tracking-tight">LOG_ON AI</h1>
+            <p className="text-xs text-muted-foreground">A Realtime Voice-First Business Dialogue AI Agent</p>
+          </div>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
+            <div className="hidden md:flex items-center gap-2 text-sm text-muted-foreground mr-4">
+                <Star className="w-4 h-4 text-yellow-400 fill-current" />
+                <span>7.2k</span>
+                <span>logon_ai</span>
+            </div>
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" size="icon">
+                <Menu className="h-5 w-5" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuGroup>
+                    <DropdownMenuLabel>Marketplace</DropdownMenuLabel>
+                    <DropdownMenuItem>Pre-built Agent Templates</DropdownMenuItem>
+                    <DropdownMenuItem>Custom Agent Marketplace</DropdownMenuItem>
+                    <DropdownMenuItem>Community Configurations</DropdownMenuItem>
+                    <DropdownMenuItem>Premium Solutions</DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                    <DropdownMenuLabel>Vendors</DropdownMenuLabel>
+                    <DropdownMenuItem>Integration Partners</DropdownMenuItem>
+                    <DropdownMenuItem>Service Providers</DropdownMenuItem>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                 <DropdownMenuGroup>
+                    <DropdownMenuLabel>Connect With Us</DropdownMenuLabel>
+                    <DropdownMenuItem>Support & Documentation</DropdownMenuItem>
+                    <DropdownMenuItem>Community Forums</DropdownMenuItem>
+                </DropdownMenuGroup>
+            </DropdownMenuContent>
+          </DropdownMenu>
+
           <Button variant="ghost" size="icon" onClick={() => setSettingsOpen(true)}>
             <Settings className="h-5 w-5" />
             <span className="sr-only">Agent Settings</span>
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="relative h-8 w-8 rounded-full">
-                <Avatar className="h-8 w-8">
-                   <AvatarFallback><User /></AvatarFallback>
-                </Avatar>
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="w-56" align="end" forceMount>
-              <DropdownMenuItem>Profile</DropdownMenuItem>
-              <DropdownMenuItem>Billing</DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem>Log out</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+
+          <Button variant="destructive" size="sm">Disconnect</Button>
+          
         </div>
       </header>
       <AgentSettingsDialog
