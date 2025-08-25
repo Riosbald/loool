@@ -22,10 +22,10 @@ export default function Home() {
   const [messages, setMessages] = React.useState<Message[]>([
     {
       role: "assistant",
-      content: "Hello! How can I help you today? Please share your screen or camera for context-aware assistance.",
+      content: "Hello! How can I help you today? Please share your camera for context-aware assistance.",
     },
   ]);
-  const [videoSource, setVideoSource] = React.useState<"none" | "camera" | "screen">("none");
+  const [videoSource, setVideoSource] = React.useState<"none" | "camera">("none");
   const [videoStream, setVideoStream] = React.useState<MediaStream | null>(null);
   const [audioSource, setAudioSource] = React.useState<string>("default");
   const [audioStream, setAudioStream] = React.useState<MediaStream | null>(null);
@@ -44,10 +44,7 @@ export default function Home() {
       }
 
       try {
-        const stream =
-          videoSource === "camera"
-            ? await navigator.mediaDevices.getUserMedia({ video: true, audio: true })
-            : await navigator.mediaDevices.getDisplayMedia({ video: true, audio: true });
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
         setVideoStream(stream);
         setAudioStream(stream);
         if (videoRef.current) {
@@ -58,7 +55,7 @@ export default function Home() {
         toast({
           variant: "destructive",
           title: "Media Access Error",
-          description: "Could not access your camera or screen. Please check permissions and try again.",
+          description: "Could not access your camera. Please check permissions and try again.",
         });
         setVideoSource("none");
       }
@@ -82,7 +79,7 @@ export default function Home() {
     setIsSending(true);
 
     try {
-      if (videoSource === "screen" && videoRef.current && videoRef.current.readyState >= 2) {
+      if (videoSource === "camera" && videoRef.current && videoRef.current.readyState >= 2) {
         const canvas = document.createElement("canvas");
         canvas.width = videoRef.current.videoWidth;
         canvas.height = videoRef.current.videoHeight;
@@ -99,7 +96,7 @@ export default function Home() {
           setMessages((prev) => [...prev, { role: "assistant", content: result.response }]);
         }
       } else {
-         setMessages((prev) => [...prev, { role: "assistant", content: "I can only analyze content from a screen share. Please share your screen to continue." }]);
+         setMessages((prev) => [...prev, { role: "assistant", content: "I can only analyze content from your camera. Please enable your camera to continue." }]);
       }
     } catch (error) {
       console.error("Error analyzing screen content:", error);

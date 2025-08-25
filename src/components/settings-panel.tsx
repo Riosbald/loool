@@ -15,8 +15,8 @@ import { AudioVisualizer } from "./audio-visualizer";
 import { ScreenShare, Video, VideoOff } from "lucide-react";
 
 interface SettingsPanelProps {
-  videoSource: "none" | "camera" | "screen";
-  setVideoSource: (source: "none" | "camera" | "screen") => void;
+  videoSource: "none" | "camera";
+  setVideoSource: (source: "none" | "camera") => void;
   videoRef: React.RefObject<HTMLVideoElement>;
   audioSource: string;
   setAudioSource: (source: string) => void;
@@ -104,7 +104,7 @@ export function SettingsPanel({
              <div className="space-y-2">
                 <RadioGroup
                 value={videoSource}
-                onValueChange={(value: "none" | "camera" | "screen") => setVideoSource(value)}
+                onValueChange={(value: "none" | "camera") => setVideoSource(value)}
                 className="flex gap-4 pt-2"
                 >
                 <Label htmlFor="vs-none" className="cursor-pointer flex flex-col items-center justify-center flex-1 gap-2 p-3 rounded-md border-2 border-transparent has-[:checked]:border-primary transition-all bg-muted/50 hover:bg-muted h-20">
@@ -116,11 +116,6 @@ export function SettingsPanel({
                     <RadioGroupItem value="camera" id="vs-camera" className="sr-only" />
                     <Video className="w-5 h-5" />
                     <span className="text-xs font-medium">Camera</span>
-                </Label>
-                <Label htmlFor="vs-screen" className="cursor-pointer flex flex-col items-center justify-center flex-1 gap-2 p-3 rounded-md border-2 border-transparent has-[:checked]:border-primary transition-all bg-muted/50 hover:bg-muted h-20">
-                    <RadioGroupItem value="screen" id="vs-screen" className="sr-only" />
-                    <ScreenShare className="w-5 h-5" />
-                    <span className="text-xs font-medium">Screen</span>
                 </Label>
                 </RadioGroup>
             </div>
