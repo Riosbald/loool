@@ -9,21 +9,21 @@ body {
 
 @layer base {
   :root {
-    --background: 195 14% 5%; /* #0a0b0f */
+    --background: 220 13% 5%; /* #0a0b0f */
     --foreground: 0 0% 100%;
     --card: 220 13% 7%; /* #0f1014 */
     --card-foreground: 0 0% 100%;
-    --popover: 220 25% 11%; /* #1f2937 */
-    --popover-foreground: 215 20% 90%; /* #e5e7eb */
-    --primary: 217 91% 60%;
+    --popover: 220 14% 11%; /* #1c1f26 */
+    --popover-foreground: 0 0% 98%;
+    --primary: 217 91% 60%; /* #3b82f6 */
     --primary-foreground: 0 0% 98%;
     --secondary: 220 13% 11%; /* #1a1d23 */
     --secondary-foreground: 0 0% 98%;
-    --muted: 220 25% 11%; /* #1f2937 */
-    --muted-foreground: 215 20% 90%; /* #e5e7eb */
-    --accent: 220 14% 23%; /* #374151 */
+    --muted: 220 14% 16%; /* #242730 */
+    --muted-foreground: 215 20% 65%;
+    --accent: 158 91% 39%; /* #10b981 */
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 13% 11%; /* #1a1d23 */
     --input: 220 14% 23%; /* #374151 */
@@ -35,22 +35,23 @@ body {
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
   }
+
   .dark {
-    --background: 195 14% 5%; /* #0a0b0f */
+    --background: 220 13% 5%; /* #0a0b0f */
     --foreground: 0 0% 100%;
     --card: 220 13% 7%; /* #0f1014 */
     --card-foreground: 0 0% 100%;
-    --popover: 220 25% 11%; /* #1f2937 */
-    --popover-foreground: 215 20% 90%; /* #e5e7eb */
-    --primary: 217 91% 60%;
+    --popover: 220 14% 11%; /* #1c1f26 */
+    --popover-foreground: 0 0% 98%;
+    --primary: 217 91% 60%; /* #3b82f6 */
     --primary-foreground: 0 0% 98%;
     --secondary: 220 13% 11%; /* #1a1d23 */
     --secondary-foreground: 0 0% 98%;
-    --muted: 220 25% 11%; /* #1f2937 */
-    --muted-foreground: 215 20% 90%; /* #e5e7eb */
-    --accent: 220 14% 23%; /* #374151 */
+    --muted: 220 14% 16%; /* #242730 */
+    --muted-foreground: 215 20% 65%; /* #9ca3af */
+    --accent: 158 91% 39%; /* #10b981 */
     --accent-foreground: 0 0% 98%;
-    --destructive: 0 84.2% 60.2%;
+    --destructive: 0 72% 51%;
     --destructive-foreground: 0 0% 98%;
     --border: 220 13% 11%; /* #1a1d23 */
     --input: 220 14% 23%; /* #374151 */

@@ -13,7 +13,6 @@ import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { AudioVisualizer } from "./audio-visualizer";
 import { ScreenShare, Video, VideoOff } from "lucide-react";
-import { Separator } from "./ui/separator";
 
 interface SettingsPanelProps {
   videoSource: "none" | "camera" | "screen";
@@ -26,7 +25,7 @@ interface SettingsPanelProps {
 
 const Section: React.FC<{title: string, children: React.ReactNode, className?: string}> = ({title, children, className}) => (
     <div className={`p-5 border-b border-border ${className}`}>
-        <h3 className="text-sm font-semibold mb-4 text-foreground uppercase">{title}</h3>
+        <h3 className="text-sm font-semibold mb-4 text-foreground uppercase tracking-wider">{title}</h3>
         {children}
     </div>
 )
@@ -68,7 +67,7 @@ export function SettingsPanel({
             </Select>
         </Section>
         
-        <Section title="Agent" className="flex-1 flex flex-col justify-center items-center text-center">
+        <Section title="Agent" className="flex-1 flex flex-col justify-center items-center text-center min-h-[200px]">
             <AudioVisualizer audioStream={null} label="Agent Voice" isAgent={true} />
         </Section>
         
@@ -76,8 +75,8 @@ export function SettingsPanel({
              <div className="space-y-2">
                 <div className="flex items-center gap-2 mb-3">
                     <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-accent"></span>
                     </span>
                     <span className="text-sm text-muted-foreground">
                         {audioDevices.find(d => d.deviceId === audioSource)?.label || 'Default Microphone'}
@@ -125,7 +124,7 @@ export function SettingsPanel({
                 </Label>
                 </RadioGroup>
             </div>
-            <div className="aspect-video w-full rounded-lg bg-muted flex items-center justify-center overflow-hidden mt-4">
+            <div className="aspect-video w-full rounded-lg bg-black flex items-center justify-center overflow-hidden mt-4 border border-input">
                 {videoSource === 'none' ? (
                 <div className="text-center text-muted-foreground">
                     <VideoOff className="w-10 h-10 mx-auto mb-2" />

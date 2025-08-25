@@ -115,28 +115,51 @@ export default function Home() {
   };
 
 
+  const ControlsComponent = () => (
+    <div className={cn("md:w-[420px] md:flex-shrink-0 md:border-r md:border-border", { "hidden md:flex": isMobile && mobileView === "chat", "flex": !isMobile || mobileView === "controls" })}>
+      <SettingsPanel
+        videoSource={videoSource}
+        setVideoSource={setVideoSource}
+        videoRef={videoRef}
+        audioSource={audioSource}
+        setAudioSource={setAudioSource}
+        audioStream={audioStream}
+      />
+    </div>
+  );
+
+  const ChatComponent = () => (
+     <div className={cn("flex-1", { "hidden md:flex": isMobile && mobileView === "controls", "flex": !isMobile || mobileView === "chat" })}>
+       <ChatPanel
+        messages={messages}
+        onSendMessage={handleSendMessage}
+        agentName={agentName}
+        isSending={isSending}
+      />
+    </div>
+  );
+
+
   return (
     <div className="flex flex-col h-screen bg-background text-foreground font-body">
       <Header agentName={agentName} setAgentName={setAgentName} />
       <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
-        <div className={cn("md:w-[420px] md:flex-shrink-0 md:border-r md:border-border", { "hidden md:flex": isMobile && mobileView === "chat", "flex": !isMobile || mobileView === "controls" })}>
-          <SettingsPanel
-            videoSource={videoSource}
-            setVideoSource={setVideoSource}
-            videoRef={videoRef}
-            audioSource={audioSource}
-            setAudioSource={setAudioSource}
-            audioStream={audioStream}
-          />
-        </div>
-        <div className={cn("flex-1", { "hidden md:flex": isMobile && mobileView === "controls", "flex": !isMobile || mobileView === "chat" })}>
-           <ChatPanel
-            messages={messages}
-            onSendMessage={handleSendMessage}
-            agentName={agentName}
-            isSending={isSending}
-          />
-        </div>
+        
+        {isMobile && mobileView === 'chat' ? (
+          <>
+            <ChatComponent />
+          </>
+        ) : isMobile && mobileView === 'controls' ? (
+          <>
+            <ControlsComponent />
+          </>
+        ) : (
+          <>
+            <ControlsComponent />
+            <ChatComponent />
+          </>
+        )}
+       
 
         {isMobile && (
           <div className="fixed bottom-0 left-0 right-0 bg-card border-t border-border flex justify-around p-2 md:hidden">

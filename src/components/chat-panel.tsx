@@ -9,8 +9,6 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
-  CardTitle,
-  CardDescription
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -56,7 +54,7 @@ export function ChatPanel({ messages, onSendMessage, agentName, isSending }: Cha
       <CardHeader className="flex flex-row items-center justify-between p-5 border-b border-border">
         <div className="text-sm text-muted-foreground">Voice-Agent with Gemini Pro</div>
         <Select defaultValue="en">
-            <SelectTrigger className="w-[120px] h-8 text-xs">
+            <SelectTrigger className="w-[120px] h-8 text-xs bg-secondary border-input">
                 <SelectValue placeholder="Language" />
             </SelectTrigger>
             <SelectContent>
@@ -87,7 +85,7 @@ export function ChatPanel({ messages, onSendMessage, agentName, isSending }: Cha
                     "max-w-md lg:max-w-xl p-3 rounded-xl",
                     message.role === "user"
                       ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-muted-foreground"
+                      : "bg-muted text-foreground"
                   )}
                 >
                   <p className="text-sm whitespace-pre-wrap">{message.content}</p>
@@ -117,7 +115,7 @@ export function ChatPanel({ messages, onSendMessage, agentName, isSending }: Cha
       </CardContent>
       <CardFooter className="p-5 border-t border-border">
         <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
-          <Button variant="ghost" size="icon" type="button" className="shrink-0">
+          <Button variant="ghost" size="icon" type="button" className="shrink-0 text-muted-foreground">
             <Paperclip />
             <span className="sr-only">Attach file</span>
           </Button>
@@ -127,12 +125,13 @@ export function ChatPanel({ messages, onSendMessage, agentName, isSending }: Cha
             value={input}
             onChange={(e) => setInput(e.target.value)}
             disabled={isSending}
+            className="bg-secondary border-input focus-visible:ring-primary"
           />
-          <Button variant="ghost" size="icon" type="button" className="shrink-0">
+          <Button variant="ghost" size="icon" type="button" className="shrink-0 text-muted-foreground">
             <Mic />
             <span className="sr-only">Use microphone</span>
           </Button>
-          <Button type="submit" size="icon" className="shrink-0" disabled={isSending}>
+          <Button type="submit" size="icon" className="shrink-0 bg-primary" disabled={isSending}>
             <Send />
             <span className="sr-only">Send message</span>
           </Button>

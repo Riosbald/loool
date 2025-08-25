@@ -28,9 +28,9 @@ export function Header({ agentName, setAgentName }: HeaderProps) {
     <>
       <header className="flex h-16 items-center justify-between border-b border-border bg-card px-4 md:px-6 shrink-0">
         <div className="flex items-center gap-4">
-          <LogoIcon className="h-8 w-8 text-primary" />
+          <LogoIcon className="h-8 w-8" />
           <div className="hidden md:flex flex-col">
-            <h1 className="text-md font-semibold tracking-tight">LOG_ON AI</h1>
+            <h1 className="text-md font-semibold tracking-tight">{agentName}</h1>
             <p className="text-xs text-muted-foreground">A Realtime Voice-First Business Dialogue AI Agent</p>
           </div>
         </div>
@@ -38,7 +38,7 @@ export function Header({ agentName, setAgentName }: HeaderProps) {
             <div className="hidden md:flex items-center gap-2 text-sm text-muted-foreground mr-4">
                 <Star className="w-4 h-4 text-yellow-400 fill-current" />
                 <span>7.2k</span>
-                <span>logon_ai</span>
+                <span className="text-foreground">logon_ai</span>
             </div>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
