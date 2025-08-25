@@ -18,7 +18,7 @@ import {
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { AudioVisualizer } from "./audio-visualizer";
-import { Screen, Video, VideoOff } from "lucide-react";
+import { ScreenShare, Video, VideoOff } from "lucide-react";
 import { Separator } from "./ui/separator";
 
 interface SettingsPanelProps {
@@ -94,7 +94,7 @@ export function SettingsPanel({
               </Label>
               <Label htmlFor="vs-screen" className="cursor-pointer flex flex-col items-center gap-2 p-3 rounded-md border-2 border-transparent has-[:checked]:border-primary transition-all bg-muted/50 hover:bg-muted">
                 <RadioGroupItem value="screen" id="vs-screen" className="sr-only" />
-                <Screen className="w-6 h-6" />
+                <ScreenShare className="w-6 h-6" />
                 <span className="text-sm font-medium">Screen</span>
               </Label>
             </RadioGroup>
