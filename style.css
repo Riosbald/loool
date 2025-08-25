@@ -1,0 +1,130 @@
+:root {
+  --accent-primary: #FF6B35;
+  --accent-secondary: #F7931E;
+  --accent-blue: #3B82F6;
+  --accent-green: #10B981;
+  --accent-red: #EF4444;
+  --text-primary: #FFFFFF;
+  --text-secondary: #9CA3AF;
+  --text-muted: #6B7280;
+  --border-primary: #1A1D23;
+  --border-accent: rgba(255, 107, 53, 0.2);
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --touch-target: 48px;
+  --panel-height-mobile: 75vh;
+  --fab-size: 72px;
+
+  /* Add panel specific variables if needed for transitions */
+  --panel-transform-mobile-closed: translateY(calc(100% - var(--touch-target))); /* Adjust based on actual handle position */
+  --panel-transform-mobile-open: translateY(0);
+}
+
+/* Mobile panel handle - must match exact dimensions */
+.panel-handle {
+  height: 6px;
+  width: 48px;
+  background: var(--text-muted);
+  border-radius: 3px;
+  margin: 12px auto 8px;
+  cursor: pointer;
+}
+
+/* Voice FAB - must match exact specifications */
+.voice-fab {
+  width: var(--fab-size);
+  height: var(--fab-size);
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 4px 12px rgba(255, 107, 53, 0.25),
+              0 0 0 1px rgba(255, 107, 53, 0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+/* Optional: Active state for voice FAB */
+.voice-fab.active {
+    box-shadow: 0 4px 12px rgba(255, 107, 53, 0.25),
+                0 0 0 1px rgba(255, 107, 53, 0.1),
+                0 0 20px rgba(255, 107, 53, 0.5); /* Pulsing glow */
+}
+
+/* Responsive Layout Transitions */
+
+/* Mobile layout (< 768px) */
+#leftPanel.mobile {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: var(--panel-height-mobile);
+    transform: var(--panel-transform-mobile-closed);
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 999; /* Ensure panel is above chat but below FAB */
+    background-color: var(--panel-bg, #0f1014); /* Use panel-bg if defined, fallback to default */
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    overflow-y: auto; /* Enable scrolling within panel */
+}
+
+#leftPanel.mobile.expanded {
+    transform: var(--panel-transform-mobile-open);
+}
+
+/* Backdrop for expanded mobile panel */
+/* This assumes a backdrop element is added dynamically or exists in HTML */
+.panel-backdrop.visible {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(10, 11, 15, 0.85);
+  z-index: 998; /* Below panel */
+  transition: opacity 300ms ease;
+}
+
+.panel-backdrop:not(.visible) {
+    opacity: 0;
+    pointer-events: none;
+}
+
+
+/* Tablet layout (768px to 1024px) */
+@media (min-width: 768px) and (max-width: 1024px) {
+    #leftPanel.tablet {
+        position: static; /* Reset mobile fixed position */
+        width: auto; /* Adjust width as needed, possibly collapsed */
+        height: 100%; /* Take full height */
+        transform: none; /* Reset mobile transform */
+        transition: width 300ms ease; /* Example transition for sidebar width */
+        background-color: var(--panel-bg, #0f1014);
+    }
+    /* Add styles for collapsed tablet state here */
+}
+
+/* Desktop layout (> 1024px) */
+@media (min-width: 1025px) {
+    #leftPanel.desktop {
+        position: static; /* Reset mobile/tablet position */
+        width: 320px; /* Dedicated sidebar width */
+        height: 100%;
+        transform: none; /* Reset transforms */
+        transition: width 300ms ease; /* Example transition for sidebar width */
+        background-color: var(--panel-bg, #0f1014);
+    }
+}
+
+/* Ensure smooth transitions for properties that change across breakpoints */
+#leftPanel {
+    transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
+                width 300ms ease; /* Add width transition */
+}

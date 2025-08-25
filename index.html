@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LOG_ON AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="settings-modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Agent Settings</h2>
+                <button class="close-btn" onclick="closeSettings()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h3>Agent Customization</h3>
+                    <div class="form-group">
+                        <label class="form-label">Agent Name</label>
+                        <input type="text" class="form-input" id="agentName" value="LOG_ON Assistant" placeholder="Enter agent name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Introduction Message</label>
+                        <textarea class="form-textarea" id="introMessage" placeholder="Hello! I'm your LOG_ON AI assistant. How can I help you today?">Hello! I'm your LOG_ON AI assistant. How can I help you today?</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Personality & Tone</label>
+                        <select class="form-select" id="personalityTone">
+                            <option value="professional">Professional</option>
+                            <option value="friendly">Friendly</option>
+                            <option value="casual">Casual</option>
+                            <option value="formal">Formal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Prompt Management</h3>
+                    <div class="form-group">
+                        <label class="form-label">Custom System Prompt</label>
+                        <textarea class="form-textarea" id="systemPrompt" placeholder="Enter your custom system prompt here...">You are a helpful AI assistant specializing in business intelligence and voice-first interactions.</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Industry Template</label>
+                        <select class="form-select" id="industryTemplate">
+                            <option value="general">General Business</option>
+                            <option value="finance">Finance</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="education">Education</option>
+                            <option value="technology">Technology</option>
+                            <option value="retail">Retail</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h3>Technical Settings</h3>
+                    <div class="form-group">
+                        <label class="form-label">Audio Quality</label>
+                        <select class="form-select" id="audioQuality">
+                            <option value="high">High Quality</option>
+                            <option value="medium">Medium Quality</option>
+                            <option value="low">Low Quality (Bandwidth Saver)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Video Quality</label>
+                        <select class="form-select" id="videoQuality">
+                            <option value="1080p">1080p HD</option>
+                            <option value="720p">720p HD</option>
+                            <option value="480p">480p SD</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">🔥</div>
+                LOG_ON AI
+            </div>
+            <div class="description">A Realtime Voice-First Business Dialogue and Conversational AI Agent powered by LOG_ON</div>
+        </div>
+        <div class="header-right">
+            <div class="github-stats">
+                <span>⭐ 7.2K</span>
+                <span>logon_ai</span>
+            </div>
+
+            <!-- Header Dropdown -->
+            <div class="header-dropdown">
+                <button class="dropdown-btn" onclick="toggleDropdown()">☰</button>
+                <div class="dropdown-menu" id="headerDropdown">
+                    <div class="dropdown-section">
+                        <div class="dropdown-title">Marketplace</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('marketplace', 'templates')">Pre-built Agent Templates</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('marketplace', 'custom')">Custom Agent Marketplace</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('marketplace', 'community')">Community Configurations</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('marketplace', 'premium')">Premium Solutions</div>
+                    </div>
+                    <div class="dropdown-section">
+                        <div class="dropdown-title">Vendors</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('vendors', 'integrations')">Integration Partners</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('vendors', 'services')">Service Providers</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('vendors', 'api')">API Marketplace</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('vendors', 'enterprise')">Enterprise Solutions</div>
+                    </div>
+                    <div class="dropdown-section">
+                        <div class="dropdown-title">Connect With Us</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('connect', 'support')">Support & Documentation</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('connect', 'community')">Community Forums</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('connect', 'feedback')">Feedback</div>
+                        <div class="dropdown-item" onclick="handleDropdownAction('connect', 'contact')">Contact Us</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="dropdown-btn" onclick="openSettings()">⚙️</button>
+            <button class="disconnect-btn" onclick="disconnect()">Disconnect</button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Mobile View Toggle -->
+        <button class="mobile-view-toggle" onclick="toggleMobilePanel()" id="mobileToggle">
+            ⚙️
+        </button>
+
+        <!-- Left Panel -->
+        <div class="left-panel" id="leftPanel">
+            <!-- Mobile Panel Handle -->
+            <div class="panel-handle" onclick="toggleMobilePanel()"></div>
+
+            <!-- AI Model Selection -->
+            <div class="section model-section">
+                <h3 class="section-title">AI MODEL</h3>
+                <select class="model-dropdown" id="modelSelect" onchange="changeModel()">
+                    <option value="deepseek-r1">DeepSeek R1 Reasoning</option>
+                    <option value="gpt-4">GPT-4 Turbo</option>
+                    <option value="claude-3-opus">Claude 3 Opus</option>
+                    <option value="gemini-pro">Gemini Pro</option>
+                    <option value="llama-3">Llama 3 70B</option>
+                    <option value="mistral-large">Mistral Large</option>
+                    <option value="palm-2">PaLM 2</option>
+                    <option value="custom">Custom Enterprise Model</option>
+                </select>
+            </div>
+
+            <!-- Video Section -->
+            <div class="section video-section">
+                <h3 class="section-title">VIDEO</h3>
+                <div class="video-controls">
+                    <select class="video-dropdown" onchange="changeVideoSource()">
+                        <option>Screen Share</option>
+                        <option>Webcam</option>
+                        <option>External Camera</option>
+                        <option>Mobile Camera</option>
+                        <option>None (Audio Only)</option>
+                    </select>
+                    <button class="video-btn">📹</button>
+                </div>
+                <div class="video-preview" id="videoPreview">
+                    Click to start screen sharing
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Chat -->
+        <div class="right-panel">
+            <div class="chat-header">
+                <div class="agent-info">Voice-Agent with DeepSeek R1 Reasoning</div>
+                <select class="language-select">
+                    <option>English</option>
+                    <option>Spanish</option>
+                    <option>French</option>
+                    <option>German</option>
+                    <option>Chinese</option>
+                    <option>Japanese</option>
+                </select>
+            </div>
+
+            <div class="chat-container">
+                <div class="message user">
+                    <div class="message-bubble">my name is LOGON I am African Voice-First conversation business intel AGENT</div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-bubble">What are you?</div>
+                </div>
+
+                <div class="message user">
+                    <div class="message-bubble">my name is LOGON I am African Voice-First conversation business intel AGENT</div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-bubble">Can you access my?</div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-bubble">Screen sharing right now with the capabilities of this application web application.</div>
+                </div>
+
+                <div class="message agent">
+                    <div class="message-bubble">Hello.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Status Indicator -->
+    <div class="status-dot"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
