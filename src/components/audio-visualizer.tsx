@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useRef, useEffect, useState } from 'react';
@@ -12,16 +13,21 @@ interface AudioVisualizerProps {
 export function AudioVisualizer({ audioStream, label, isAgent = false }: AudioVisualizerProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [isAnimating, setIsAnimating] = useState(false);
+  const animationFrameId = useRef<number>();
 
   useEffect(() => {
     if (isAgent) {
-      setIsAnimating(true); // Agent visualizer is always 'active' for simulation
-      return;
+      setIsAnimating(true);
+      return () => {
+        if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
+      };
     }
 
     if (!audioStream) {
       setIsAnimating(false);
-      return;
+      return () => {
+        if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
+      };
     }
 
     setIsAnimating(true);
@@ -33,10 +39,8 @@ export function AudioVisualizer({ audioStream, label, isAgent = false }: AudioVi
     const bufferLength = analyser.frequencyBinCount;
     const dataArray = new Uint8Array(bufferLength);
 
-    let animationFrameId: number;
-
     const renderFrame = () => {
-      animationFrameId = requestAnimationFrame(renderFrame);
+      animationFrameId.current = requestAnimationFrame(renderFrame);
       analyser.getByteFrequencyData(dataArray);
 
       const canvas = canvasRef.current;
@@ -47,24 +51,24 @@ export function AudioVisualizer({ audioStream, label, isAgent = false }: AudioVi
       const { width, height } = canvas;
       ctx.clearRect(0, 0, width, height);
 
-      const barWidth = width / bufferLength;
+      const barWidth = (width / bufferLength) * 1.5;
       let barHeight;
       let x = 0;
 
       for (let i = 0; i < bufferLength; i++) {
-        barHeight = dataArray[i] / 2;
-        const barHeightPercent = barHeight / 100;
+        barHeight = (dataArray[i] / 255) * height;
+        const alpha = dataArray[i] / 255;
         
-        ctx.fillStyle = `hsla(160, 84%, ${25 + barHeightPercent * 40}%, ${0.2 + barHeightPercent * 0.8})`;
-        ctx.fillRect(x, height - barHeight, barWidth - 1, barHeight);
+        ctx.fillStyle = `hsla(158, 91%, 39%, ${0.2 + alpha * 0.8})`;
+        ctx.fillRect(x, height - barHeight, barWidth, barHeight);
 
-        x += barWidth;
+        x += barWidth + 2;
       }
     };
     renderFrame();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
       audioContext.close();
     };
   }, [audioStream, isAgent]);
@@ -78,35 +82,35 @@ export function AudioVisualizer({ audioStream, label, isAgent = false }: AudioVi
     if (!ctx) return;
     const { width, height } = canvas;
     const numBars = 16;
-    const barWidth = width / numBars;
-
-    let animationFrameId: number;
+    const barWidth = (width / numBars) * 0.7;
     let time = 0;
 
     const renderAgentFrame = () => {
         time += 0.05;
-        animationFrameId = requestAnimationFrame(renderAgentFrame);
+        animationFrameId.current = requestAnimationFrame(renderAgentFrame);
 
         ctx.clearRect(0, 0, width, height);
         let x = 0;
         for (let i = 0; i < numBars; i++) {
             const noise = (Math.sin(time + i * 0.5) + 1) / 2; // value between 0 and 1
-            const barHeight = noise * height * 0.7 + height * 0.1; // Min height 10%, max 80%
-            ctx.fillStyle = `hsla(217, 91%, ${60 + noise * 20}%, ${0.5 + noise * 0.5})`;
-            ctx.fillRect(x, height - barHeight, barWidth - 1, barHeight);
-            x += barWidth;
+            const barHeight = noise * height * 0.9 + height * 0.1; // Min height 10%, max 100%
+            ctx.fillStyle = `hsla(217, 91%, 60%, ${0.5 + noise * 0.5})`;
+            ctx.fillRect(x, height - barHeight, barWidth, barHeight);
+            x += barWidth + 4; // bar width + gap
         }
     }
     renderAgentFrame();
 
-    return () => cancelAnimationFrame(animationFrameId);
+    return () => {
+       if (animationFrameId.current) cancelAnimationFrame(animationFrameId.current);
+    }
 
   }, [isAgent, isAnimating])
 
   return (
-    <div className="flex flex-col items-center">
-      <canvas ref={canvasRef} className="w-full h-12 rounded-lg bg-background/20" />
-      <p className="text-xs text-muted-foreground mt-1">{label}</p>
+    <div className="flex flex-col items-center w-full">
+      <canvas ref={canvasRef} className="w-full h-16 rounded-lg" />
+      {label && <p className="text-xs text-muted-foreground mt-1">{label}</p>}
     </div>
   );
 }

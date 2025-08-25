@@ -2,7 +2,7 @@
 "use client";
 
 import * as React from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -71,38 +71,38 @@ export function ChatPanel({ messages, onSendMessage, agentName, isSending }: Cha
               <div
                 key={index}
                 className={cn(
-                  "flex items-start gap-4",
+                  "flex items-start gap-3",
                   message.role === "user" ? "justify-end" : "justify-start"
                 )}
               >
                 {message.role === "assistant" && (
-                  <Avatar className="w-8 h-8">
-                    <AvatarFallback><Bot size={20} /></AvatarFallback>
+                  <Avatar className="w-8 h-8 bg-secondary">
+                    <AvatarFallback><Bot size={18} className="text-muted-foreground" /></AvatarFallback>
                   </Avatar>
                 )}
                 <div
                   className={cn(
-                    "max-w-md lg:max-w-xl p-3 rounded-xl",
+                    "max-w-[85%] md:max-w-xl p-3 px-4 rounded-xl",
                     message.role === "user"
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-muted text-foreground"
+                      ? "bg-primary text-primary-foreground rounded-br-none"
+                      : "bg-muted text-foreground rounded-bl-none"
                   )}
                 >
                   <p className="text-sm whitespace-pre-wrap">{message.content}</p>
                 </div>
                 {message.role === "user" && (
-                  <Avatar className="w-8 h-8">
-                    <AvatarFallback><User size={20} /></AvatarFallback>
+                  <Avatar className="w-8 h-8 bg-secondary">
+                    <AvatarFallback><User size={18} className="text-muted-foreground"/></AvatarFallback>
                   </Avatar>
                 )}
               </div>
             ))}
              {isSending && (
-              <div className="flex items-start gap-4 justify-start">
-                <Avatar className="w-8 h-8">
-                  <AvatarFallback><Bot size={20} /></AvatarFallback>
+              <div className="flex items-start gap-3 justify-start">
+                <Avatar className="w-8 h-8 bg-secondary">
+                  <AvatarFallback><Bot size={18} className="text-muted-foreground"/></AvatarFallback>
                 </Avatar>
-                <div className="max-w-md lg:max-w-xl p-3 rounded-xl bg-muted">
+                <div className="max-w-md lg:max-w-xl p-3 px-4 rounded-xl bg-muted rounded-bl-none">
                     <div className="space-y-2">
                         <Skeleton className="h-4 w-[250px]" />
                         <Skeleton className="h-4 w-[200px]" />
@@ -115,8 +115,8 @@ export function ChatPanel({ messages, onSendMessage, agentName, isSending }: Cha
       </CardContent>
       <CardFooter className="p-5 border-t border-border">
         <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
-          <Button variant="ghost" size="icon" type="button" className="shrink-0 text-muted-foreground">
-            <Paperclip />
+          <Button variant="ghost" size="icon" type="button" className="shrink-0 text-muted-foreground hover:text-foreground">
+            <Paperclip className="w-5 h-5" />
             <span className="sr-only">Attach file</span>
           </Button>
           <Input
@@ -127,12 +127,12 @@ export function ChatPanel({ messages, onSendMessage, agentName, isSending }: Cha
             disabled={isSending}
             className="bg-secondary border-input focus-visible:ring-primary"
           />
-          <Button variant="ghost" size="icon" type="button" className="shrink-0 text-muted-foreground">
-            <Mic />
+          <Button variant="ghost" size="icon" type="button" className="shrink-0 text-muted-foreground hover:text-foreground">
+            <Mic className="w-5 h-5"/>
             <span className="sr-only">Use microphone</span>
           </Button>
-          <Button type="submit" size="icon" className="shrink-0 bg-primary" disabled={isSending}>
-            <Send />
+          <Button type="submit" size="icon" className="shrink-0 bg-primary hover:bg-primary/90" disabled={!input.trim() || isSending}>
+            <Send className="w-5 h-5"/>
             <span className="sr-only">Send message</span>
           </Button>
         </form>

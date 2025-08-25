@@ -8,21 +8,18 @@ import { Header } from "@/components/header";
 import { SettingsPanel } from "@/components/settings-panel";
 import { ChatPanel, type Message } from "@/components/chat-panel";
 import { Button } from "@/components/ui/button";
-import { MessageSquare, Video } from "lucide-react";
+import { MessageSquare, Video as VideoIcon, ChevronsUpDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useIsMobile } from "@/hooks/use-mobile";
-
-type MobileView = "controls" | "chat";
 
 export default function Home() {
   const { toast } = useToast();
   const isMobile = useIsMobile();
-  const [mobileView, setMobileView] = React.useState<MobileView>("controls");
 
   const [messages, setMessages] = React.useState<Message[]>([
     {
       role: "assistant",
-      content: "Hello! How can I help you today? Please share your camera for context-aware assistance.",
+      content: "Hello! How can I help you today? Please enable your camera for context-aware assistance.",
     },
   ]);
   const [videoSource, setVideoSource] = React.useState<"none" | "camera">("none");
@@ -32,32 +29,37 @@ export default function Home() {
   const [agentName, setAgentName] = React.useState("LOG_ON AI");
   const videoRef = React.useRef<HTMLVideoElement>(null);
   const [isSending, setIsSending] = React.useState(false);
+  const [mobileControlsOpen, setMobileControlsOpen] = React.useState(false);
 
   React.useEffect(() => {
     const getStream = async () => {
+      // Ensure previous streams are stopped
       if (videoStream) {
         videoStream.getTracks().forEach((track) => track.stop());
       }
+      
       if (videoSource === "none") {
         setVideoStream(null);
         return;
       }
-
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        setVideoStream(stream);
-        setAudioStream(stream);
-        if (videoRef.current) {
-          videoRef.current.srcObject = stream;
+      
+      if (videoSource === "camera") {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+          setVideoStream(stream);
+          setAudioStream(stream);
+          if (videoRef.current) {
+            videoRef.current.srcObject = stream;
+          }
+        } catch (error) {
+          console.error("Error accessing camera.", error);
+          toast({
+            variant: "destructive",
+            title: "Camera Access Error",
+            description: "Could not access your camera. Please check permissions and try again.",
+          });
+          setVideoSource("none");
         }
-      } catch (error) {
-        console.error("Error accessing media devices.", error);
-        toast({
-          variant: "destructive",
-          title: "Media Access Error",
-          description: "Could not access your camera. Please check permissions and try again.",
-        });
-        setVideoSource("none");
       }
     };
     getStream();
@@ -113,7 +115,15 @@ export default function Home() {
 
 
   const ControlsComponent = () => (
-    <div className={cn("md:w-[420px] md:flex-shrink-0 md:border-r md:border-border", { "hidden md:flex": isMobile && mobileView === "chat", "flex": !isMobile || mobileView === "controls" })}>
+     <div
+      className={cn(
+        "bg-card transition-all duration-300 ease-in-out md:w-[420px] md:flex-shrink-0 md:border-r md:border-border md:relative md:h-auto md:max-h-full",
+        isMobile
+          ? "fixed bottom-0 left-0 right-0 z-20 h-auto max-h-[80vh] overflow-hidden rounded-t-2xl border-t border-border shadow-2xl"
+          : "flex",
+        isMobile && !mobileControlsOpen ? "translate-y-full" : "translate-y-0"
+      )}
+    >
       <SettingsPanel
         videoSource={videoSource}
         setVideoSource={setVideoSource}
@@ -121,12 +131,14 @@ export default function Home() {
         audioSource={audioSource}
         setAudioSource={setAudioSource}
         audioStream={audioStream}
+        isMobile={isMobile}
+        toggleControls={() => setMobileControlsOpen(v => !v)}
       />
     </div>
   );
 
   const ChatComponent = () => (
-     <div className={cn("flex-1", { "hidden md:flex": isMobile && mobileView === "controls", "flex": !isMobile || mobileView === "chat" })}>
+     <div className="flex-1 flex flex-col">
        <ChatPanel
         messages={messages}
         onSendMessage={handleSendMessage}
@@ -141,34 +153,22 @@ export default function Home() {
     <div className="flex flex-col h-screen bg-background text-foreground font-body">
       <Header agentName={agentName} setAgentName={setAgentName} />
       <main className="flex-1 flex flex-col md:flex-row overflow-hidden">
-        
-        {isMobile && mobileView === 'chat' ? (
-          <>
+        {isMobile ? (
+          <div className="flex-1 flex flex-col relative overflow-hidden">
             <ChatComponent />
-          </>
-        ) : isMobile && mobileView === 'controls' ? (
-          <>
+            {mobileControlsOpen && (
+              <div 
+                className="fixed inset-0 z-10 bg-black/60"
+                onClick={() => setMobileControlsOpen(false)}
+              />
+            )}
             <ControlsComponent />
-          </>
+          </div>
         ) : (
           <>
             <ControlsComponent />
             <ChatComponent />
           </>
-        )}
-       
-
-        {isMobile && (
-          <div className="fixed bottom-0 left-0 right-0 bg-card border-t border-border flex justify-around p-2 md:hidden">
-            <Button variant={mobileView === 'controls' ? 'secondary' : 'ghost'} onClick={() => setMobileView('controls')} className="flex-1 flex-col h-auto">
-              <Video className="w-5 h-5 mb-1" />
-              Controls
-            </Button>
-            <Button variant={mobileView === 'chat' ? 'secondary' : 'ghost'} onClick={() => setMobileView('chat')} className="flex-1 flex-col h-auto">
-              <MessageSquare className="w-5 h-5 mb-1" />
-              Chat
-            </Button>
-          </div>
         )}
       </main>
     </div>
